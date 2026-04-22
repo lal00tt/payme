@@ -4,8 +4,9 @@
 		size?: number;
 		stroke?: number;
 		class?: string;
+		style?: string;
 	}
-	let { name, size = 20, stroke = 2, class: cls = '' }: Props = $props();
+	let { name, size = 20, stroke = 2, class: cls = '', style = '' }: Props = $props();
 
 	const paths: Record<string, string> = {
 		home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/>',
@@ -49,6 +50,7 @@
 	height={size}
 	stroke-width={stroke}
 	class={cls}
+	{style}
 >
 	{@html paths[name] ?? ''}
 </svg>

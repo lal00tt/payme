@@ -4,7 +4,7 @@
 	import { formatCurrency, totalPaid } from '$lib/services/debts';
 
 	interface Props {
-		debt: { id: number; name: string; amount: number; payments: Payment[] };
+		debt: { id?: number; name: string; amount: number; payments: Payment[] };
 		onSave: (p: Omit<Payment, 'id'>) => void;
 		onClose: () => void;
 	}
@@ -31,7 +31,7 @@
 
 	function submit() {
 		if (!valid) return;
-		onSave({ debtId: debt.id, amount: Number(amount), date, note: note.trim(), imageData });
+		onSave({ debtId: debt.id!, amount: Number(amount), date, note: note.trim(), imageData });
 		onClose();
 	}
 
